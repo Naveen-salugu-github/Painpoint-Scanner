@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PainPoint Scanner</title>
+  <style>
+    :root {
+      font-family: system-ui, Segoe UI, Roboto, sans-serif;
+      background: #0f1419;
+      color: #e7e9ea;
+    }
+    body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+      line-height: 1.5;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+    p.lead {
+      color: #8b98a5;
+      margin: 0 0 1.5rem;
+    }
+    a.scan {
+      display: inline-block;
+      background: #1d9bf0;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+    a.scan:hover {
+      background: #1a8cd8;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 1rem;
+      color: #e7e9ea;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #16181c;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2f3336;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      vertical-align: top;
+      border-bottom: 1px solid #2f3336;
+    }
+    th {
+      background: #1c1f26;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #8b98a5;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .rank {
+      width: 2.5rem;
+      color: #8b98a5;
+      font-variant-numeric: tabular-nums;
+    }
+    .title {
+      font-weight: 600;
+    }
+    .count {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: #1d9bf0;
+    }
+    ul.examples {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: #c4cdd5;
+      font-size: 0.9rem;
+    }
+    ul.examples li {
+      margin-bottom: 0.35rem;
+    }
+    .empty {
+      color: #8b98a5;
+      padding: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>PainPoint Scanner</h1>
+  <p class="lead">Top pain points from Reddit (last 90 days), clustered from scraped posts and comments.</p>
+  <p><a class="scan" href="/scan">Scan Reddit for Pain Points</a></p>
+
+  <h2>Top Pain Points (Last 90 Days)</h2>
+  {% if clusters %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Problem</th>
+        <th>Mentions</th>
+        <th>Example complaints</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in clusters %}
+      <tr>
+        <td class="rank">{{ loop.index }}</td>
+        <td class="title">{{ c.cluster_name }}</td>
+        <td class="count">{{ c.frequency }}</td>
+        <td>
+          <ul class="examples">
+            {% for ex in c.example_complaints %}
+            <li>{{ ex[:400] }}{% if ex|length > 400 %}…{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No data yet. Click <strong>Scan Reddit for Pain Points</strong> to run the pipeline (requires Reddit and Groq credentials in <code>.env</code>).</p>
+  {% endif %}
+</body>
+</html>

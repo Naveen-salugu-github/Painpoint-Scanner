@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+praw
+groq
+sentence-transformers
+scikit-learn
+python-dotenv
+jinja2
+# sqlite3 is part of the Python standard library (no pip install needed).
